@@ -1,6 +1,40 @@
 ---@class TabLine
 local M = {}
 
+--- represents the name of the tabpage variable which stores the tab note
+---@type string
+local tab_note_var = "tab_note"
+
+--- sets a note to be displayed alongside the tab title
+---@param note string
+function M.set_current_tab_note(note)
+  vim.api.nvim_tabpage_set_var(0, tab_note_var, note)
+  vim.api.nvim__redraw({ tabline = true })
+end
+
+--- gets the tabpage note for a specific tab
+---@param tabpage integer
+---@return string
+function M.get_tab_note(tabpage)
+  local ok, note = pcall(vim.api.nvim_tabpage_get_var, tabpage, tab_note_var)
+  if not ok then
+    return ""
+  end
+  return note
+end
+
+--- gets the current tabpage note
+---@return string
+function M.get_current_tab_note()
+  return M.get_tab_note(0)
+end
+
+--- hides the tab note
+function M.reset_current_tab_note()
+  vim.api.nvim_tabpage_del_var(0, tab_note_var)
+  vim.api.nvim__redraw({ tabline = true })
+end
+
 --- returns a valid string to be set as neovim's tabline
 --- it display the cwd folder name
 ---@return string
@@ -30,7 +64,13 @@ function M.render()
       folder_name = "/"
     end
 
-    s = s .. " " .. i .. ": " .. folder_name .. " "
+    -- adds a user-set note
+    local note = M.get_tab_note(i)
+    if note ~= "" then
+      note = " (" .. note .. ")"
+    end
+
+    s = s .. " " .. i .. ": " .. folder_name .. note .. " "
   end
 
   -- fill the rest of the empty space with the default background color

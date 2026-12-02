@@ -1,4 +1,5 @@
 local set = vim.keymap.set
+local tabline = require("lib.tabline")
 
 set("n", "<leader>tn", "<cmd>tabnew<cr>", { desc = "Opens a new tab" })
 set(
@@ -26,6 +27,17 @@ set(
   { desc = "Moves tab to the left" }
 )
 set("n", "<leader>tq", "<cmd>tabclose<cr>", { desc = "Closes current tab" })
+set("n", "<leader>tr", function()
+  tabline.set_current_tab_note(
+    vim.fn.input("Tab note: ", tabline.get_current_tab_note())
+  )
+end, { desc = "Updates the current tab note" })
+set(
+  "n",
+  "<leader>tR",
+  tabline.reset_current_tab_note,
+  { desc = "Reset the current tab note" }
+)
 
 set(
   "n",
