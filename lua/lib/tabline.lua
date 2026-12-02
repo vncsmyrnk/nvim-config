@@ -41,9 +41,10 @@ end
 function M.render()
   ---@type string
   local s = ""
+  local current_tab = vim.api.nvim_get_current_tabpage()
 
-  for i = 1, vim.fn.tabpagenr("$") do
-    if i == vim.fn.tabpagenr() then
+  for i, tab_id in ipairs(vim.api.nvim_list_tabpages()) do
+    if tab_id == current_tab then
       s = s .. "%#TabLineSel#"
     else
       s = s .. "%#TabLine#"
@@ -64,8 +65,7 @@ function M.render()
       folder_name = "/"
     end
 
-    -- adds a user-set note
-    local note = M.get_tab_note(i)
+    local note = M.get_tab_note(tab_id)
     if note ~= "" then
       note = " (" .. note .. ")"
     end
