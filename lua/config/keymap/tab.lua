@@ -76,3 +76,20 @@ for i = 1, 8 do
     desc = "Go to tab " .. i,
   })
 end
+
+-- Maps <leader>tN to move a tab to a specific position
+for i = 0, 8 do
+  set(
+    "n",
+    string.format("<leader>t%s", i),
+    string.format("<cmd>tabmove %s<cr>", i),
+    {
+      noremap = true,
+      desc = "Move tab to " .. i,
+    }
+  )
+end
+set("n", "<leader>t9", "<cmd>tabmove $<cr>", {
+  noremap = true,
+  desc = "Move tab to the last position",
+})
