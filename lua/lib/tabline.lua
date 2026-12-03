@@ -5,6 +5,28 @@ local M = {}
 ---@type string
 local tab_note_var = "tab_note"
 
+--- represents the rendered text being displayed
+---@type string
+local tab_text_var = "tab_text"
+
+---@class TabItem
+---@field tabid integer
+---@field text string
+
+--- gets the tabpage note for a specific tab
+---@return TabItem[]
+function M.get_tab_items()
+  ---@type TabItem[]
+  local tab_items = {}
+  for _, tab_id in ipairs(vim.api.nvim_list_tabpages()) do
+    table.insert(tab_items, {
+      tabid = tab_id,
+      text = vim.api.nvim_tabpage_get_var(tab_id, tab_text_var),
+    })
+  end
+  return tab_items
+end
+
 --- sets a note to be displayed alongside the tab title
 ---@param note string
 function M.set_current_tab_note(note)
@@ -41,6 +63,7 @@ end
 function M.render()
   ---@type string
   local s = ""
+  ---@type string
   local current_tab = vim.api.nvim_get_current_tabpage()
 
   for i, tab_id in ipairs(vim.api.nvim_list_tabpages()) do
@@ -65,12 +88,17 @@ function M.render()
       folder_name = "/"
     end
 
+    ---@type string
     local note = M.get_tab_note(tab_id)
     if note ~= "" then
       note = " (" .. note .. ")"
     end
 
-    s = s .. " " .. i .. ": " .. folder_name .. note .. " "
+    ---@type string
+    local visible_text = i .. ": " .. folder_name .. note
+    s = s .. " " .. visible_text .. " "
+
+    vim.api.nvim_tabpage_set_var(tab_id, tab_text_var, visible_text)
   end
 
   -- fill the rest of the empty space with the default background color

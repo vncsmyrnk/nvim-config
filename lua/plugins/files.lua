@@ -1,3 +1,5 @@
+local tabline = require("lib.tabline")
+
 return {
   {
     "stevearc/oil.nvim",
@@ -103,7 +105,25 @@ return {
       {
         "<M-y>",
         function()
-          require("fzf-lua").tabs()
+          local entries = {}
+          local lookup = {}
+
+          for _, tab_item in ipairs(tabline.get_tab_items()) do
+            table.insert(entries, tab_item.text)
+            lookup[tab_item.text] = tab_item.tabid
+          end
+
+          require("fzf-lua").fzf_exec(entries, {
+            prompt = "Tabs> ",
+            actions = {
+              ["default"] = function(selected)
+                local tabid = lookup[selected[1]]
+                if tabid and vim.api.nvim_tabpage_is_valid(tabid) then
+                  vim.api.nvim_set_current_tabpage(tabid)
+                end
+              end,
+            },
+          })
         end,
         desc = "fzf: tabs",
       },
