@@ -30,6 +30,8 @@ return {
         sh = { "shfmt" },
         rust = { "rustfmt" },
         nix = { "nixfmt" },
+        c = { "clang-format" },
+        cpp = { "clang-format" },
       },
       format_on_save = function(bufnr)
         -- INFO: https://github.com/stevearc/conform.nvim/blob/master/doc/recipes.md
