@@ -226,7 +226,6 @@ return {
                 return vim.tbl_contains(supported_fts, filetype)
               end,
             },
-            "copilot",
           },
           lualine_y = {
             search_result,
