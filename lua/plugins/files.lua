@@ -123,6 +123,7 @@ return {
                 end
               end,
             },
+            winopts = { height = 0.55, width = 0.30 },
           })
         end,
         desc = "fzf: tabs",
