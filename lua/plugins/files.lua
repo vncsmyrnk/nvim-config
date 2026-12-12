@@ -189,6 +189,13 @@ return {
         desc = "fzf: help tags",
       },
       {
+        "<M-s>",
+        function()
+          require("fzf-lua").serverlist()
+        end,
+        desc = "fzf: server list",
+      },
+      {
         "<M-w>",
         function()
           local get_input_path = function(selected)
