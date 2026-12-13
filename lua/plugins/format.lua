@@ -19,8 +19,13 @@ return {
           command = "prettier",
           args = { "--parser", "jsonc" },
         },
+        awk = {
+          command = "awk",
+          args = { "-o-", "-f", "-" },
+        },
       },
       formatters_by_ft = {
+        awk = { "awk" },
         lua = { "stylua" },
         json = { "jq" },
         jsonc = { "jsonc" },
