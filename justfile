@@ -30,6 +30,9 @@ unset-config:
 clean-lazy:
   rm -rf ~/.local/share/nvim/lazy
 
+startup-time:
+  @./startup-time.sh
+
 # Works for x86_86 only
 install-neovim-latest-manually:
   #!/usr/bin/env bash

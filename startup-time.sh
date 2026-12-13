@@ -2,10 +2,7 @@
 set -euo pipefail
 
 log_file="$(mktemp "${TMPDIR:-/tmp}/nvim-startup.XXX")"
-cleanup() {
-  rm -rf "$log_file"
-}
-trap cleanup EXIT
+trap 'rm -f "$log_file"' EXIT INT TERM
 
 nvim --startuptime "$log_file" +qa >/dev/null
-grep -oP '^[0-9.]+  [0-9.]+: --- NVIM STARTED ---' "$log_file" | awk 'NR==2{ print $1 }'
+awk '/^[0-9.]+  [0-9.]+: --- NVIM STARTED ---/ { a++; if (a == 2) { print $1; exit } }' "$log_file"
