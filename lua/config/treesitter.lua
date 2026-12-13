@@ -8,7 +8,7 @@ local aliases =
   { mysql = "sql", gitrebase = "git_rebase", sh = "bash", zsh = "bash" }
 
 -- tracks TS indent exceptions
-local indent_exceptions = { "sh", "bash", "zsh" }
+local indent_exceptions = { "sh", "bash", "zsh", "awk" }
 
 -- registers parsers wich do not match the filetype
 for k, v in pairs(aliases) do
