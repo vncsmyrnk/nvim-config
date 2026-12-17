@@ -77,7 +77,7 @@ function M.render()
     s = s .. "%" .. i .. "T"
 
     ---@type string
-    local tab_cwd = vim.fn.getcwd(0, i)
+    local tab_cwd = vim.fn.getcwd(-1, i)
 
     -- e.g., "/Users/name/Projects/todo" becomes "todo"
     ---@type string
