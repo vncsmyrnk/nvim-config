@@ -137,7 +137,13 @@ return {
       {
         "<M-f>",
         function()
-          require("fzf-lua").files()
+          local f = require("fzf-lua").files
+          local bcd = vim.fn.getcwd(-1, -1, 0)
+          if vim.fn.getcwd(-1, -1) ~= bcd then
+            -- best effort to files files relative to a buffer with a specific bcd
+            return f({ cwd = bcd })
+          end
+          f()
         end,
         desc = "fzf: project files",
       },
