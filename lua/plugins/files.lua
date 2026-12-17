@@ -71,6 +71,9 @@ return {
         follow = true,
         rg_opts = "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 --multiline --pcre2 -e", -- luacheck: ignore 631
       },
+      files = {
+        follow = true,
+      },
       actions = {
         files = {
           true,
@@ -79,6 +82,9 @@ return {
           end,
           ["alt-,"] = function(_, opts)
             require("fzf-lua").actions.toggle_ignore(_, opts)
+          end,
+          ["alt-;"] = function(_, opts)
+            require("fzf-lua").actions.toggle_follow(_, opts)
           end,
         },
       },

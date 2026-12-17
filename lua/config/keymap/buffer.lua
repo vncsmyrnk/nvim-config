@@ -68,6 +68,12 @@ set(
   '<cmd>let @+ = expand("%:f")<cr>',
   { desc = "Copy current buffer file name" }
 )
+set(
+  "n",
+  "<leader>eyw",
+  '<cmd>let @+ = execute("pwd")<cr>',
+  { desc = "Copy current window CWD" }
+)
 
 -- Resizing
 set("n", "<A-K>", "<cmd>resize +2<cr>", { desc = "Increase Window Height" })
